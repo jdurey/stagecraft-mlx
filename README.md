@@ -1,5 +1,9 @@
 # `stagecraft-mlx`
 
+[![CI](https://github.com/jdurey/stagecraft-mlx/actions/workflows/ci.yml/badge.svg)](https://github.com/jdurey/stagecraft-mlx/actions/workflows/ci.yml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **Deterministic 3D Spatial Continuity, Apple Silicon MLX `33B bf16` Joint Video-Audio Diffusion Orchestration & Non-Destructive Broadcast `FCPXML` Mastering Engine**
 
 `stagecraft-mlx` is a schema-driven Python 3.12+ library and CLI that compiles declarative multi-camera dialogue manifests into content-addressed GPU execution DAGs, enforces pre-render 3D pinhole & `180°` broadcast cinematography laws, runs multimodal computer-vision and acoustic verification gates, and emits non-destructive, Apple DTD-validated Final Cut Pro (`FCPXML 1.11..1.15`) timelines.
