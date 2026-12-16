@@ -1,0 +1,27 @@
+# Byte-compiled / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local environment secrets & machine overrides
+.env
+.env.*
+!.env.example
+
+# Media artifacts, caches, and NLE backups
+.cache/
+bts_bloopers_and_outtakes/
+*.mp4
+*.mov
+*.wav
+*.fcpxmld/
+*_PRE_NORM_BACKUP*
+.DS_Store
