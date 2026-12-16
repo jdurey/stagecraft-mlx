@@ -1,0 +1,647 @@
+{
+  "$defs": {
+    "ActorPose3D": {
+      "additionalProperties": false,
+      "description": "Actor world XY position (meters), posture, and torso heading (degrees).",
+      "properties": {
+        "pos": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Pos",
+          "type": "array"
+        },
+        "posture": {
+          "$ref": "#/$defs/PostureType",
+          "default": "sit"
+        },
+        "torso_yaw_deg": {
+          "default": 0.0,
+          "title": "Torso Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pos"
+      ],
+      "title": "ActorPose3D",
+      "type": "object"
+    },
+    "BroadcastFormat": {
+      "description": "Master delivery cadence and grading lane rule.",
+      "enum": [
+        "24p_film",
+        "60p_crt_daytime"
+      ],
+      "title": "BroadcastFormat",
+      "type": "string"
+    },
+    "Camera3DSpec": {
+      "additionalProperties": false,
+      "description": "36x20.25mm full-frame 16:9 pinhole camera specification in meters.",
+      "properties": {
+        "cam_id": {
+          "title": "Cam Id",
+          "type": "string"
+        },
+        "pos": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Pos",
+          "type": "array"
+        },
+        "look": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Look",
+          "type": "array"
+        },
+        "lens_mm": {
+          "default": 85.0,
+          "maximum": 200.0,
+          "minimum": 14.0,
+          "title": "Lens Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cam_id",
+        "pos",
+        "look"
+      ],
+      "title": "Camera3DSpec",
+      "type": "object"
+    },
+    "CameraSide": {
+      "description": "Which side of the room's 180-degree axis the camera pit sits on.",
+      "enum": [
+        "NORTH",
+        "SOUTH"
+      ],
+      "title": "CameraSide",
+      "type": "string"
+    },
+    "CharacterVoiceSpec": {
+      "additionalProperties": false,
+      "description": "Per-character dry -16.0 LUFS voice reference, cadence, and RVC routing metadata.",
+      "properties": {
+        "character_id": {
+          "title": "Character Id",
+          "type": "string"
+        },
+        "height_m": {
+          "default": 1.78,
+          "maximum": 2.4,
+          "minimum": 1.1,
+          "title": "Height M",
+          "type": "number"
+        },
+        "voice_ref_wav": {
+          "title": "Voice Ref Wav",
+          "type": "string"
+        },
+        "ref_words_per_sec": {
+          "default": 2.6,
+          "maximum": 5.0,
+          "minimum": 1.2,
+          "title": "Ref Words Per Sec",
+          "type": "number"
+        },
+        "rvc_mode": {
+          "$ref": "#/$defs/RvcMode",
+          "default": "rvc"
+        },
+        "rvc_model_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rvc Model Name"
+        },
+        "rvc_dataset_seconds": {
+          "default": 600.0,
+          "minimum": 0.0,
+          "title": "Rvc Dataset Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "character_id",
+        "voice_ref_wav"
+      ],
+      "title": "CharacterVoiceSpec",
+      "type": "object"
+    },
+    "ConditioningMode": {
+      "description": "Locked shot-level conditioning decision table.",
+      "enum": [
+        "TOMATER_REF2VA",
+        "HYBRID_FL2VA",
+        "BOOKENDED_FL2VA",
+        "CONTINUOUS_FL2VA_BRIDGE",
+        "PIL_PROP_INSERT",
+        "VO_OVER_SILENT_CLIP",
+        "TIER3_VIGGLE_REMAKE",
+        "TIER3_REFRAME_INPAINT"
+      ],
+      "title": "ConditioningMode",
+      "type": "string"
+    },
+    "PostureType": {
+      "description": "Actor physical posture for 3D eye-height projection and transition timing.",
+      "enum": [
+        "sit",
+        "stand"
+      ],
+      "title": "PostureType",
+      "type": "string"
+    },
+    "RvcMode": {
+      "description": "Post-render vocal timbre conversion route.",
+      "enum": [
+        "rvc",
+        "denoise_only"
+      ],
+      "title": "RvcMode",
+      "type": "string"
+    },
+    "ScreenDirection": {
+      "description": "Pure screen-space sightline alignment across the 180-degree axis.",
+      "enum": [
+        "L",
+        "R",
+        "CAM",
+        "2SHOT"
+      ],
+      "title": "ScreenDirection",
+      "type": "string"
+    },
+    "ShotTask": {
+      "additionalProperties": false,
+      "description": "Single shot contract binding spatial blocking, conditioning ingredients, and audio timing.",
+      "properties": {
+        "shot_id": {
+          "title": "Shot Id",
+          "type": "string"
+        },
+        "zone": {
+          "title": "Zone",
+          "type": "string"
+        },
+        "cam_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cam Id"
+        },
+        "render_mode": {
+          "$ref": "#/$defs/ConditioningMode"
+        },
+        "frames": {
+          "maximum": 345,
+          "minimum": 16,
+          "title": "Frames",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 101,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "prompt": {
+          "title": "Prompt",
+          "type": "string"
+        },
+        "speaker": {
+          "default": "NONE",
+          "title": "Speaker",
+          "type": "string"
+        },
+        "on_screen_actor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On Screen Actor"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "screen_pos": {
+          "$ref": "#/$defs/ScreenDirection",
+          "default": "L"
+        },
+        "arrow_dir": {
+          "$ref": "#/$defs/ScreenDirection",
+          "default": "R"
+        },
+        "rig_gaze_dir": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenDirection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "first_frame": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Frame"
+        },
+        "last_frame": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Frame"
+        },
+        "references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "References",
+          "type": "array"
+        },
+        "reference_audio": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Audio"
+        },
+        "vo_spoken_dialogue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vo Spoken Dialogue"
+        },
+        "rig_stem": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rig Stem"
+        },
+        "chyron_png": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chyron Png"
+        },
+        "is_voiceover": {
+          "default": false,
+          "title": "Is Voiceover",
+          "type": "boolean"
+        },
+        "is_silent": {
+          "default": false,
+          "title": "Is Silent",
+          "type": "boolean"
+        },
+        "is_prop_insert": {
+          "default": false,
+          "title": "Is Prop Insert",
+          "type": "boolean"
+        },
+        "is_exterior": {
+          "default": false,
+          "title": "Is Exterior",
+          "type": "boolean"
+        },
+        "continuous_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Continuous Group"
+        },
+        "allow_same_cam_state_cut": {
+          "default": false,
+          "title": "Allow Same Cam State Cut",
+          "type": "boolean"
+        },
+        "bridged_walk": {
+          "default": false,
+          "title": "Bridged Walk",
+          "type": "boolean"
+        },
+        "visible_slots_left_to_right": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Visible Slots Left To Right",
+          "type": "array"
+        },
+        "vacated_table_actors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Vacated Table Actors",
+          "type": "array"
+        },
+        "active_stand_actor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Active Stand Actor"
+        },
+        "third_person_aside_about": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Third Person Aside About"
+        },
+        "actors_3d": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ActorPose3D"
+          },
+          "title": "Actors 3D",
+          "type": "object"
+        },
+        "max_syllables_per_sec": {
+          "default": 4.6,
+          "exclusiveMinimum": 1.0,
+          "maximum": 8.0,
+          "title": "Max Syllables Per Sec",
+          "type": "number"
+        },
+        "breath_pad_sec": {
+          "default": 1.1,
+          "maximum": 3.0,
+          "minimum": 0.2,
+          "title": "Breath Pad Sec",
+          "type": "number"
+        }
+      },
+      "required": [
+        "shot_id",
+        "zone",
+        "render_mode",
+        "frames",
+        "prompt"
+      ],
+      "title": "ShotTask",
+      "type": "object"
+    },
+    "ZoneSpec": {
+      "additionalProperties": false,
+      "description": "Canonical left-to-right seating/standing order and 3D room coordinates per zone.",
+      "properties": {
+        "zone_id": {
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "slots_left_to_right": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Slots Left To Right",
+          "type": "array"
+        },
+        "room_x": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Room X",
+          "type": "object"
+        },
+        "camera_side": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CameraSide"
+          },
+          "title": "Camera Side",
+          "type": "object"
+        }
+      },
+      "required": [
+        "zone_id"
+      ],
+      "title": "ZoneSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Top-level declarative episode specification driving Stagecraft-MLX.",
+  "properties": {
+    "episode_id": {
+      "title": "Episode Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "broadcast_format": {
+      "$ref": "#/$defs/BroadcastFormat",
+      "default": "24p_film"
+    },
+    "fcpxml_version": {
+      "default": "1.11",
+      "pattern": "^1\\.(1[1-5])$",
+      "title": "Fcpxml Version",
+      "type": "string"
+    },
+    "native_width": {
+      "default": 1344,
+      "title": "Native Width",
+      "type": "integer"
+    },
+    "native_height": {
+      "default": 768,
+      "title": "Native Height",
+      "type": "integer"
+    },
+    "master_width": {
+      "default": 2560,
+      "title": "Master Width",
+      "type": "integer"
+    },
+    "master_height": {
+      "default": 1440,
+      "title": "Master Height",
+      "type": "integer"
+    },
+    "sample_rate_hz": {
+      "default": 48000,
+      "title": "Sample Rate Hz",
+      "type": "integer"
+    },
+    "target_episode_lufs": {
+      "default": -16.8,
+      "title": "Target Episode Lufs",
+      "type": "number"
+    },
+    "characters": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CharacterVoiceSpec"
+      },
+      "title": "Characters",
+      "type": "object"
+    },
+    "zones": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ZoneSpec"
+      },
+      "title": "Zones",
+      "type": "object"
+    },
+    "cameras_3d": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Camera3DSpec"
+      },
+      "title": "Cameras 3D",
+      "type": "object"
+    },
+    "shared_two_shot_rigs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Shared Two Shot Rigs",
+      "type": "array"
+    },
+    "valid_cross_zone_looks": {
+      "items": {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "#/$defs/ScreenDirection"
+          },
+          {
+            "$ref": "#/$defs/ScreenDirection"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Valid Cross Zone Looks",
+      "type": "array"
+    },
+    "shots": {
+      "items": {
+        "$ref": "#/$defs/ShotTask"
+      },
+      "minItems": 1,
+      "title": "Shots",
+      "type": "array"
+    }
+  },
+  "required": [
+    "episode_id",
+    "title",
+    "shots"
+  ],
+  "title": "EpisodeManifest",
+  "type": "object"
+}

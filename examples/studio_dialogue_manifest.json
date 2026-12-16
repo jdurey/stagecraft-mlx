@@ -1,0 +1,234 @@
+{
+  "episode_id": "ep01_studio_panel",
+  "title": "Episode 01 - Live Broadcast Panel & Continuous Booth Exchange",
+  "broadcast_format": "60p_crt_daytime",
+  "fcpxml_version": "1.11",
+  "native_width": 1344,
+  "native_height": 768,
+  "master_width": 2560,
+  "master_height": 1440,
+  "sample_rate_hz": 48000,
+  "target_episode_lufs": -16.8,
+  "characters": {
+    "HOST": {
+      "character_id": "HOST",
+      "height_m": 1.80,
+      "voice_ref_wav": "refs/audio/host_16lufs.wav",
+      "ref_words_per_sec": 3.2,
+      "rvc_mode": "rvc",
+      "rvc_model_name": "host_studio_48k",
+      "rvc_dataset_seconds": 720.0
+    },
+    "GUEST_A": {
+      "character_id": "GUEST_A",
+      "height_m": 1.76,
+      "voice_ref_wav": "refs/audio/guest_a_16lufs.wav",
+      "ref_words_per_sec": 2.5,
+      "rvc_mode": "rvc",
+      "rvc_model_name": "guest_a_48k",
+      "rvc_dataset_seconds": 540.0
+    },
+    "GUEST_B": {
+      "character_id": "GUEST_B",
+      "height_m": 1.72,
+      "voice_ref_wav": "refs/audio/guest_b_16lufs.wav",
+      "ref_words_per_sec": 2.4,
+      "rvc_mode": "denoise_only",
+      "rvc_model_name": null,
+      "rvc_dataset_seconds": 140.0
+    }
+  },
+  "zones": {
+    "Z1_MAIN_STAGE": {
+      "zone_id": "Z1_MAIN_STAGE",
+      "slots_left_to_right": ["GUEST_A", "GUEST_B", "HOST"],
+      "room_x": {
+        "GUEST_A": 2.4,
+        "GUEST_B": 1.1,
+        "HOST": -1.6
+      },
+      "camera_side": {
+        "GUEST_A": "SOUTH",
+        "GUEST_B": "SOUTH",
+        "HOST": "SOUTH"
+      }
+    },
+    "Z2_DESK_INSERT": {
+      "zone_id": "Z2_DESK_INSERT",
+      "slots_left_to_right": ["HOST"]
+    }
+  },
+  "cameras_3d": {
+    "cam_host_right_mcu": {
+      "cam_id": "cam_host_right_mcu",
+      "pos": [-1.1, -2.4, 1.24],
+      "look": [-1.6, 0.0, 1.22],
+      "lens_mm": 85.0
+    },
+    "cam_guests_2shot_left": {
+      "cam_id": "cam_guests_2shot_left",
+      "pos": [1.3, -2.8, 1.24],
+      "look": [1.75, 0.0, 1.20],
+      "lens_mm": 85.0
+    },
+    "cam_guest_a_single_left": {
+      "cam_id": "cam_guest_a_single_left",
+      "pos": [1.8, -2.3, 1.23],
+      "look": [2.4, 0.0, 1.20],
+      "lens_mm": 85.0
+    },
+    "cam_prop_ledger": {
+      "cam_id": "cam_prop_ledger",
+      "pos": [-1.5, -0.55, 1.15],
+      "look": [-1.6, -0.15, 0.82],
+      "lens_mm": 50.0
+    }
+  },
+  "shared_two_shot_rigs": ["rig_z1_guests_2shot"],
+  "valid_cross_zone_looks": [],
+  "shots": [
+    {
+      "shot_id": "s01_host_open_a",
+      "zone": "Z1_MAIN_STAGE",
+      "cam_id": "cam_host_right_mcu",
+      "render_mode": "TOMATER_REF2VA",
+      "frames": 133,
+      "seed": 101,
+      "speaker": "HOST",
+      "on_screen_actor": "HOST",
+      "target": "GUEST_A",
+      "screen_pos": "R",
+      "arrow_dir": "L",
+      "rig_stem": "plate_z1_host_east_mcu",
+      "references": [
+        "refs/plates/plate_z1_host_east_mcu.jpg",
+        "refs/actors/host_face_left.jpg",
+        "refs/actors/host_torso_808080.jpg"
+      ],
+      "reference_audio": "refs/audio/host_16lufs.wav",
+      "continuous_group": "grp_host_booth_open",
+      "actors_3d": {
+        "HOST": {"pos": [-1.6, 0.0], "posture": "sit", "torso_yaw_deg": 135.0},
+        "GUEST_A": {"pos": [2.4, 0.0], "posture": "sit", "torso_yaw_deg": 45.0},
+        "GUEST_B": {"pos": [1.1, 0.0], "posture": "sit", "torso_yaw_deg": 45.0}
+      },
+      "prompt": "Single continuous uncut locked-off camera take (ZERO scene cuts). Chest-up medium close-up of the studio host seated in the right chair facing toward the LEFT edge of the frame, gesturing crisply. <d>[English] Let us look directly at the signed dispatch log from Tuesday morning.</d>"
+    },
+    {
+      "shot_id": "s02_host_booth_bridge",
+      "zone": "Z1_MAIN_STAGE",
+      "cam_id": "cam_host_right_mcu",
+      "render_mode": "CONTINUOUS_FL2VA_BRIDGE",
+      "frames": 85,
+      "seed": 102,
+      "speaker": "NONE",
+      "on_screen_actor": "HOST",
+      "target": "GUEST_A",
+      "screen_pos": "R",
+      "arrow_dir": "L",
+      "is_silent": true,
+      "first_frame": "keyframes/s01_host_open_a_LAST.png",
+      "last_frame": "keyframes/s03_host_open_b_FIRST.png",
+      "continuous_group": "grp_host_booth_open",
+      "actors_3d": {
+        "HOST": {"pos": [-1.6, 0.0], "posture": "sit", "torso_yaw_deg": 135.0},
+        "GUEST_A": {"pos": [2.4, 0.0], "posture": "sit", "torso_yaw_deg": 45.0},
+        "GUEST_B": {"pos": [1.1, 0.0], "posture": "sit", "torso_yaw_deg": 45.0}
+      },
+      "prompt": "Single continuous uncut locked-off camera take (ZERO scene cuts). The seated host holds steady eye contact toward the LEFT edge of the frame, nodding once while listening to the control booth intercom."
+    },
+    {
+      "shot_id": "s03_host_open_b",
+      "zone": "Z1_MAIN_STAGE",
+      "cam_id": "cam_host_right_mcu",
+      "render_mode": "TOMATER_REF2VA",
+      "frames": 133,
+      "seed": 103,
+      "speaker": "HOST",
+      "on_screen_actor": "HOST",
+      "target": "GUEST_A",
+      "screen_pos": "R",
+      "arrow_dir": "L",
+      "rig_stem": "plate_z1_host_east_mcu",
+      "references": [
+        "refs/plates/plate_z1_host_east_mcu.jpg",
+        "refs/actors/host_face_left.jpg",
+        "refs/actors/host_torso_808080.jpg"
+      ],
+      "reference_audio": "refs/audio/host_16lufs.wav",
+      "continuous_group": "grp_host_booth_open",
+      "actors_3d": {
+        "HOST": {"pos": [-1.6, 0.0], "posture": "sit", "torso_yaw_deg": 135.0},
+        "GUEST_A": {"pos": [2.4, 0.0], "posture": "sit", "torso_yaw_deg": 45.0},
+        "GUEST_B": {"pos": [1.1, 0.0], "posture": "sit", "torso_yaw_deg": 45.0}
+      },
+      "prompt": "Single continuous uncut locked-off camera take (ZERO scene cuts). Chest-up medium close-up of the host facing toward the LEFT edge of the frame, raising one eyebrow calmly. <d>[English] Control confirms your badge cleared the south gate at nine fifteen.</d>"
+    },
+    {
+      "shot_id": "s04_PROP_dispatch_ledger",
+      "zone": "Z2_DESK_INSERT",
+      "cam_id": "cam_prop_ledger",
+      "render_mode": "PIL_PROP_INSERT",
+      "frames": 57,
+      "seed": 104,
+      "speaker": "NONE",
+      "screen_pos": "CAM",
+      "arrow_dir": "CAM",
+      "is_silent": true,
+      "is_prop_insert": true,
+      "first_frame": "refs/props/cut_dispatch_ledger_pil.png",
+      "prompt": "First-person reader POV macro insert of a printed paper dispatch ledger resting on a wooden broadcast desk, hands entering strictly from the bottom edge, mundane studio lighting, ZERO glowing lights, ZERO sparks."
+    },
+    {
+      "shot_id": "s05_guests_table_reply",
+      "zone": "Z1_MAIN_STAGE",
+      "cam_id": "cam_guests_2shot_left",
+      "render_mode": "HYBRID_FL2VA",
+      "frames": 145,
+      "seed": 105,
+      "speaker": "GUEST_A",
+      "on_screen_actor": "GUEST_A",
+      "target": "HOST",
+      "screen_pos": "L",
+      "arrow_dir": "R",
+      "rig_gaze_dir": "R",
+      "rig_stem": "rig_z1_guests_2shot_mcu",
+      "first_frame": "refs/rigs/rig_z1_guests_2shot_mcu.png",
+      "references": [],
+      "reference_audio": "refs/audio/guest_a_16lufs.wav",
+      "visible_slots_left_to_right": ["GUEST_A", "GUEST_B"],
+      "actors_3d": {
+        "HOST": {"pos": [-1.6, 0.0], "posture": "sit", "torso_yaw_deg": 135.0},
+        "GUEST_A": {"pos": [2.4, 0.0], "posture": "sit", "torso_yaw_deg": 45.0},
+        "GUEST_B": {"pos": [1.1, 0.0], "posture": "sit", "torso_yaw_deg": 45.0}
+      },
+      "prompt": "Single continuous uncut locked-off camera take (ZERO scene cuts). Two-chair seated medium shot with the far-left guest leaning forward facing toward the RIGHT edge of the frame while the adjacent partner listens quietly. <d>[English] My badge cleared the gate, sure, because maintenance borrowed my lanyard!</d>"
+    },
+    {
+      "shot_id": "s06_guest_a_tight_tag",
+      "zone": "Z1_MAIN_STAGE",
+      "cam_id": "cam_guest_a_single_left",
+      "render_mode": "TOMATER_REF2VA",
+      "frames": 125,
+      "seed": 106,
+      "speaker": "GUEST_A",
+      "on_screen_actor": "GUEST_A",
+      "target": "HOST",
+      "screen_pos": "L",
+      "arrow_dir": "R",
+      "rig_stem": "plate_z1_guest_west_tight",
+      "references": [
+        "refs/plates/plate_z1_guest_west_tight.jpg",
+        "refs/actors/guest_a_face_right.jpg",
+        "refs/actors/guest_a_torso_808080.jpg"
+      ],
+      "reference_audio": "refs/audio/guest_a_16lufs.wav",
+      "actors_3d": {
+        "HOST": {"pos": [-1.6, 0.0], "posture": "sit", "torso_yaw_deg": 135.0},
+        "GUEST_A": {"pos": [2.4, 0.0], "posture": "sit", "torso_yaw_deg": 45.0},
+        "GUEST_B": {"pos": [1.1, 0.0], "posture": "sit", "torso_yaw_deg": 45.0}
+      },
+      "prompt": "Single continuous uncut locked-off camera take (ZERO scene cuts). Tight chest-up close-up of the guest seated alone in a single stage chair facing toward the RIGHT edge of the frame with blurred civilian studio spectators behind. <d>[English] Check the security monitor before you pin that crate on me.</d>"
+    }
+  ]
+}
